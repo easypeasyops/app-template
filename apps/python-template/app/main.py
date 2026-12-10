@@ -6,7 +6,9 @@
   port carries none of it. `http_requests_total` and `http_request_duration_seconds` are
   the names the platform's SLO rules, canary analysis and dashboard read;
 * logs: JSON lines on stdout (app/logs.py), each request's carrying its ID: the
-  X-Request-ID the platform's front door gave it, which the response sends back.
+  X-Request-ID the platform's front door gave it, which the response sends back;
+* traces: a span per request, sent to the platform's collector when
+  OTEL_EXPORTER_OTLP_ENDPOINT is set (app/tracing.py).
 
 `python -m app.main`. Replace `hello` with the app; keep the probes and the metrics.
 """
@@ -27,6 +29,7 @@ from starlette.routing import Route
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from app.logs import configure_logging, request_id_var
+from app.tracing import traced, tracer_provider_from_env
 
 REQUESTS = Counter("http_requests_total", "Requests served", ["method", "route", "status"])
 # The default buckets; an SLO's latency threshold must be one of their edges
@@ -111,7 +114,8 @@ class RequestContext:
             request_id_var.reset(token)
 
 
-app = RequestContext(Starlette(routes=ROUTES))
+# The span wraps everything else, so its time is the whole request's.
+app = traced(RequestContext(Starlette(routes=ROUTES)), tracer_provider_from_env())
 
 
 def main() -> None:  # pragma: no cover  # scripts/smoke.sh runs it, in the image

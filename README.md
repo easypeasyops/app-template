@@ -9,7 +9,7 @@ pieces out of the existing apps.
 
 | Template | Stack | Checked by |
 | --- | --- | --- |
-| `apps/python-template/` | Starlette, uvicorn, prometheus_client; uv | the platform's `reusable-python-check.yml` (ruff, mypy, pytest) |
+| `apps/python-template/` | Starlette, uvicorn, prometheus_client, OpenTelemetry; uv | the platform's `reusable-python-check.yml` (ruff, mypy, pytest) |
 | `apps/java-template/` | Spring Boot 4 on Java 21, Micrometer; Maven wrapper | the platform's `reusable-java-check.yml` (`./mvnw verify`: Spotless, `-Werror`, JUnit, JaCoCo) |
 | `apps/rust-template/` | axum on tokio, prometheus-client; Cargo, `rust-toolchain.toml` | the platform's `reusable-rust-check.yml` (rustfmt, clippy `-D warnings`, tests, cargo-llvm-cov) |
 
@@ -90,6 +90,13 @@ uv run pytest                 # tests, with coverage
 uv run ruff check . && uv run mypy app tests
 docker build -t python-template:dev . && scripts/smoke.sh
 ```
+
+The Python service also sends a span per request (`app/tracing.py`, OpenTelemetry's ASGI
+middleware and its OTLP/HTTP exporter), only when `OTEL_EXPORTER_OTLP_ENDPOINT` is set. Its
+values set that variable from the chart's `otel.endpoint`, which the platform fills with its
+collector's address where traces run; elsewhere, and in tests, it sends nothing. A request
+with a W3C `traceparent` header continues that trace. Probes get no span. Find a trace in
+Grafana's Tempo data source by its ID, or by `service.name` `python-template`.
 
 From `apps/java-template` (JDK 21; the wrapper fetches the Maven it pins):
 

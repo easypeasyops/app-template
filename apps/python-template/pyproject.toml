@@ -10,7 +10,7 @@ dependencies = [
     "opentelemetry-sdk==1.46.1",
     "prometheus-client==0.26.0",
     "starlette==1.10.0",
-    "uvicorn==0.54.0",
+    "uvicorn==0.55.0",
 ]
 
 [tool.uv]
@@ -36,9 +36,9 @@ addopts = "--cov=app --cov-report=term-missing"
 
 [dependency-groups]
 dev = [
-    "httpx>=0.28.1",
+    "httpx>=0.29.0",
     "mypy>=2.4.1",
     "pytest>=9.2.0",
     "pytest-cov>=7.1.0",
-    "ruff>=0.17.5",
+    "ruff>=0.17.6",
 ]

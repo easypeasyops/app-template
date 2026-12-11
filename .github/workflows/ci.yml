@@ -145,7 +145,7 @@ jobs:
           ref: ff9486a014d9f2c3d07d9074854706195002c184 # platform.lock
           path: platform
           persist-credentials: false
-      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         if: needs.scope.outputs.full == 'true'
         with:
           enable-cache: false

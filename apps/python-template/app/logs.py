@@ -1,7 +1,10 @@
 """Logs: one JSON object per line on stdout, the shape the platform's log collector takes
 apart (its RUNBOOK, Logs): `ts` becomes the line's time, `msg` its message, and every other
 key (`level`, `request_id`, `route`, `status`...) a field to search by. Each line logged
-while a request is served carries that request's ID, so one query finds them all.
+while a request is served carries that request's ID, so one query finds them all. Where the
+app sends spans (app/tracing.py), a line logged inside the request's span also carries its
+`trace_id` and `span_id`: Grafana links a trace to those lines and a line back to its trace
+(the platform's RUNBOOK, Follow one request).
 """
 
 import json
@@ -10,6 +13,8 @@ import sys
 from contextvars import ContextVar
 from datetime import UTC, datetime
 from typing import Any, Final
+
+from opentelemetry import trace
 
 request_id_var: ContextVar[str | None] = ContextVar("request_id", default=None)
 
@@ -31,6 +36,11 @@ class JsonFormatter(logging.Formatter):
         }
         if (request_id := request_id_var.get()) is not None:
             entry["request_id"] = request_id
+        # No span (no provider, a probe, outside a request): an invalid context, no keys.
+        span = trace.get_current_span().get_span_context()
+        if span.is_valid:
+            entry["trace_id"] = format(span.trace_id, "032x")
+            entry["span_id"] = format(span.span_id, "016x")
         for key, value in vars(record).items():
             if key not in _STANDARD_ATTRS and not key.startswith("_"):
                 entry[key] = value

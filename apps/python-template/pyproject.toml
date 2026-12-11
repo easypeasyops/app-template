@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "A minimal service with everything the platform's app contract needs"
 requires-python = ">=3.15,<3.16"
 dependencies = [
+    "opentelemetry-api==1.46.1",
     "opentelemetry-exporter-otlp-proto-http==1.46.1",
     "opentelemetry-instrumentation-asgi==0.67b1",
     "opentelemetry-sdk==1.46.1",

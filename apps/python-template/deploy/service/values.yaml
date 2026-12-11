@@ -20,7 +20,7 @@ image:
 # Start small and fixed; size from a load test before turning the chart's autoscaling on.
 autoscaling:
   enabled: false
-replicaCount: 1
+replicaCount: one # PT-209 demo: broken on purpose
 resources:
   requests: { cpu: 10m, memory: 64Mi }
   limits: { memory: 128Mi }

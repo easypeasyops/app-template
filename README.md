@@ -96,7 +96,10 @@ middleware and its OTLP/HTTP exporter), only when `OTEL_EXPORTER_OTLP_ENDPOINT` 
 values set that variable from the chart's `otel.endpoint`, which the platform fills with its
 collector's address where traces run; elsewhere, and in tests, it sends nothing. A request
 with a W3C `traceparent` header continues that trace. Probes get no span. Find a trace in
-Grafana's Tempo data source by its ID, or by `service.name` `python-template`.
+Grafana's Tempo data source by its ID, or by `service.name` `python-template`. Each line
+logged inside a request's span carries its `trace_id` and `span_id` (`app/logs.py`), so
+Grafana jumps from a span to its lines in VictoriaLogs and back (the platform's RUNBOOK,
+Follow one request).
 
 From `apps/java-template` (JDK 21; the wrapper fetches the Maven it pins):
 

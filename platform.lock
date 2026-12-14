@@ -2,4 +2,4 @@
 # workflows are pinned to it (.github/workflows/ci.yml names the same SHA;
 # scripts/check-platform-lock.sh checks they agree). Renovate moves all of them together
 # (.github/renovate.json5).
-easypeasyops/platform@ff9486a014d9f2c3d07d9074854706195002c184
+easypeasyops/platform@0b1174022799dff428ac89712f630ff9fdd14111

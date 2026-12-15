@@ -35,8 +35,17 @@ app's name, the one placeholder in it; `app-template` is this repo's name.
 
 The platform's
 [scripts/new-app.py](https://github.com/easypeasyops/platform/blob/main/scripts/new-app.py)
-runs these steps, and the platform side, for any of the templates
-(`create <app> --lang python|java|rust`, then `staging` and `prod`). By hand:
+runs the steps below, and the platform side, for any of the templates. Run it from the
+folder that holds your checkouts, with the platform cloned there; each step stops at a wait
+(a PR to merge, a release to finish):
+
+```bash
+uv run --script platform/scripts/new-app.py create  <app> --lang python   # or java, rust
+uv run --script platform/scripts/new-app.py staging <app>
+uv run --script platform/scripts/new-app.py prod    <app>
+```
+
+By hand:
 
 1. Create the repo: `gh repo create easypeasyops/<app> --public --template easypeasyops/app-template --clone`.
 2. Keep one template: delete the others' folders, their jobs in `.github/workflows/ci.yml`

@@ -1,0 +1,17 @@
+name: PT-307 demo diff
+
+# PT-307's demo only: a PR into pt-307-demo-base that moves demo/pt-307/demo.yaml's digest
+# from the plain image to the vulnerable one goes red on the bill-of-materials check.
+on:
+  pull_request:
+    branches: [pt-307-demo-base]
+
+permissions: {}
+
+jobs:
+  sbom-diff:
+    uses: easypeasyops/platform/.github/workflows/reusable-sbom-diff.yml@71cc6cfffa550972fdcff1381130ec3a627c5ef1 # platform.lock
+    permissions: { contents: read, pull-requests: write }
+    with:
+      files: demo/pt-307/demo.yaml
+      fail-on: findings

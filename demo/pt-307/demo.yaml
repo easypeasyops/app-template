@@ -1,4 +1,4 @@
 # PT-307 demo only: not an app env, nothing deploys it.
 image:
   repository: ghcr.io/easypeasyops/app-template/pt-307-demo
-  digest: sha256:48db8e60dba8226add0c5d98af50b85997d344b61e6508f4f4d0767d60807f31 # plain
+  digest: sha256:0d81cf3cbdef663b54bc376ecaf1bd1f383e418618d16529aea3a0d36c78a831 # plain

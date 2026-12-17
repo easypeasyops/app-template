@@ -71,7 +71,7 @@ jobs:
   # (scripts/check-platform-lock.sh keeps them equal; Renovate moves them together).
   check:
     needs: scope
-    uses: easypeasyops/platform/.github/workflows/reusable-python-check.yml@71cc6cfffa550972fdcff1381130ec3a627c5ef1 # platform.lock
+    uses: easypeasyops/platform/.github/workflows/reusable-python-check.yml@88c8d254af1e229fa3903c0fff7da0ef9748cc50 # platform.lock
     with:
       run: ${{ needs.scope.outputs.full == 'true' }}
       working-directory: apps/python-template
@@ -79,7 +79,7 @@ jobs:
 
   image:
     needs: scope
-    uses: easypeasyops/platform/.github/workflows/reusable-image.yml@71cc6cfffa550972fdcff1381130ec3a627c5ef1 # platform.lock
+    uses: easypeasyops/platform/.github/workflows/reusable-image.yml@88c8d254af1e229fa3903c0fff7da0ef9748cc50 # platform.lock
     with:
       run: ${{ needs.scope.outputs.full == 'true' }}
       context: apps/python-template
@@ -87,14 +87,14 @@ jobs:
 
   java-check:
     needs: scope
-    uses: easypeasyops/platform/.github/workflows/reusable-java-check.yml@71cc6cfffa550972fdcff1381130ec3a627c5ef1 # platform.lock
+    uses: easypeasyops/platform/.github/workflows/reusable-java-check.yml@88c8d254af1e229fa3903c0fff7da0ef9748cc50 # platform.lock
     with:
       run: ${{ needs.scope.outputs.full == 'true' }}
       working-directory: apps/java-template
 
   java-image:
     needs: scope
-    uses: easypeasyops/platform/.github/workflows/reusable-image.yml@71cc6cfffa550972fdcff1381130ec3a627c5ef1 # platform.lock
+    uses: easypeasyops/platform/.github/workflows/reusable-image.yml@88c8d254af1e229fa3903c0fff7da0ef9748cc50 # platform.lock
     with:
       run: ${{ needs.scope.outputs.full == 'true' }}
       context: apps/java-template
@@ -102,14 +102,14 @@ jobs:
 
   rust-check:
     needs: scope
-    uses: easypeasyops/platform/.github/workflows/reusable-rust-check.yml@71cc6cfffa550972fdcff1381130ec3a627c5ef1 # platform.lock
+    uses: easypeasyops/platform/.github/workflows/reusable-rust-check.yml@88c8d254af1e229fa3903c0fff7da0ef9748cc50 # platform.lock
     with:
       run: ${{ needs.scope.outputs.full == 'true' }}
       working-directory: apps/rust-template
 
   rust-image:
     needs: scope
-    uses: easypeasyops/platform/.github/workflows/reusable-image.yml@71cc6cfffa550972fdcff1381130ec3a627c5ef1 # platform.lock
+    uses: easypeasyops/platform/.github/workflows/reusable-image.yml@88c8d254af1e229fa3903c0fff7da0ef9748cc50 # platform.lock
     with:
       run: ${{ needs.scope.outputs.full == 'true' }}
       context: apps/rust-template
@@ -142,7 +142,7 @@ jobs:
         if: needs.scope.outputs.full == 'true'
         with:
           repository: easypeasyops/platform
-          ref: 71cc6cfffa550972fdcff1381130ec3a627c5ef1 # platform.lock
+          ref: 88c8d254af1e229fa3903c0fff7da0ef9748cc50 # platform.lock
           path: platform
           persist-credentials: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
@@ -203,7 +203,7 @@ jobs:
 
   e2e:
     needs: scope
-    uses: easypeasyops/platform/.github/workflows/reusable-kind-e2e.yml@71cc6cfffa550972fdcff1381130ec3a627c5ef1 # platform.lock
+    uses: easypeasyops/platform/.github/workflows/reusable-kind-e2e.yml@88c8d254af1e229fa3903c0fff7da0ef9748cc50 # platform.lock
     with:
       run: ${{ needs.scope.outputs.e2e == 'true' }}
       app: python-template
@@ -216,7 +216,7 @@ jobs:
 
   java-e2e:
     needs: scope
-    uses: easypeasyops/platform/.github/workflows/reusable-kind-e2e.yml@71cc6cfffa550972fdcff1381130ec3a627c5ef1 # platform.lock
+    uses: easypeasyops/platform/.github/workflows/reusable-kind-e2e.yml@88c8d254af1e229fa3903c0fff7da0ef9748cc50 # platform.lock
     with:
       run: ${{ needs.scope.outputs.e2e == 'true' }}
       app: java-template
@@ -229,7 +229,7 @@ jobs:
 
   rust-e2e:
     needs: scope
-    uses: easypeasyops/platform/.github/workflows/reusable-kind-e2e.yml@71cc6cfffa550972fdcff1381130ec3a627c5ef1 # platform.lock
+    uses: easypeasyops/platform/.github/workflows/reusable-kind-e2e.yml@88c8d254af1e229fa3903c0fff7da0ef9748cc50 # platform.lock
     with:
       run: ${{ needs.scope.outputs.e2e == 'true' }}
       app: rust-template

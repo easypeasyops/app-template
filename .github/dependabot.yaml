@@ -15,16 +15,14 @@ updates:
       default-days: 7
     groups:
       # A PR waits if any update in it does, so what merges itself (dev tools, patches) has
-      # PRs of its own. An update goes in the first group it matches.
+      # PRs of its own. Other minor updates have no group: while a group's PR is open,
+      # Dependabot opens nothing else for any package the group's patterns match.
       python-dev: # the dev group in pyproject.toml
         patterns: [httpx, mypy, "pytest*", ruff]
         update-types: [minor, patch]
       python-patch:
         patterns: ["*"]
         update-types: [patch]
-      python-minor:
-        patterns: ["*"]
-        update-types: [minor]
 
   # Spring Boot's parent pins most versions: a Boot bump moves them together.
   - package-ecosystem: maven
@@ -48,9 +46,6 @@ updates:
       rust-patch:
         patterns: ["*"]
         update-types: [patch]
-      rust-minor:
-        patterns: ["*"]
-        update-types: [minor]
 
   - package-ecosystem: github-actions # bumps the pinned SHAs (and their # vX comments)
     directory: /
@@ -59,13 +54,10 @@ updates:
     cooldown:
       default-days: 7
     groups:
-      # A major update arrives in a PR of its own: its inputs or behaviour can change.
+      # A minor or major update arrives in a PR of its own: its inputs or behaviour can change.
       actions-patch:
         patterns: ["*"]
         update-types: [patch]
-      actions-minor:
-        patterns: ["*"]
-        update-types: [minor]
     ignore:
       # The platform's reusable workflows move with platform.lock: Renovate's job
       # (renovate.json5). Dependabot names each by its path, hence both patterns.

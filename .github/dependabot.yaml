@@ -17,6 +17,9 @@ updates:
       # A PR waits if any update in it does, so what merges itself (dev tools, patches) has
       # PRs of its own. Other minor updates have no group: while a group's PR is open,
       # Dependabot opens nothing else for any package the group's patterns match.
+      opentelemetry: # pin each other exactly, so one alone can't resolve; the betas always wait
+        patterns: ["opentelemetry-*"]
+        update-types: [minor, patch]
       python-dev: # the dev group in pyproject.toml
         patterns: [httpx, mypy, "pytest*", ruff]
         update-types: [minor, patch]

@@ -1,23 +1,38 @@
 # Pinned versions only stay safe if something bumps them. Dependabot opens PRs; CI
 # (including the image scan and smoke test) decides whether they're safe to merge.
+#
+# Low-risk ones merge themselves on a green ci (ci.yml's dependency-auto-merge job, platform
+# PT-422): image digests, patches and minor updates of dev tools. The rest wait for a person.
+# `cooldown`: a release is a week old before its PR, so a compromised one is likely pulled
+# before it can merge.
 version: 2
 updates:
   - package-ecosystem: uv
     directories: [/apps/python-template]
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     groups:
-      # Minor and patch updates together, one PR a week; a major update arrives in a PR of
-      # its own, because it can break the code.
-      python-deps:
-        patterns: ["*"]
+      # A PR waits if any update in it does, so what merges itself (dev tools, patches) has
+      # PRs of its own. An update goes in the first group it matches.
+      python-dev: # the dev group in pyproject.toml
+        patterns: [httpx, mypy, "pytest*", ruff]
         update-types: [minor, patch]
+      python-patch:
+        patterns: ["*"]
+        update-types: [patch]
+      python-minor:
+        patterns: ["*"]
+        update-types: [minor]
 
   # Spring Boot's parent pins most versions: a Boot bump moves them together.
   - package-ecosystem: maven
     directories: [/apps/java-template]
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     groups:
       java-deps:
         patterns: ["*"]
@@ -27,21 +42,30 @@ updates:
     directories: [/apps/rust-template]
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     groups:
-      rust-deps:
+      rust-patch:
         patterns: ["*"]
-        update-types: [minor, patch]
+        update-types: [patch]
+      rust-minor:
+        patterns: ["*"]
+        update-types: [minor]
 
   - package-ecosystem: github-actions # bumps the pinned SHAs (and their # vX comments)
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     groups:
-      # Minor and patch updates together, one PR a week; a major update arrives in a PR of
-      # its own, because its inputs or behaviour can change.
-      actions:
+      # A major update arrives in a PR of its own: its inputs or behaviour can change.
+      actions-patch:
         patterns: ["*"]
-        update-types: [minor, patch]
+        update-types: [patch]
+      actions-minor:
+        patterns: ["*"]
+        update-types: [minor]
     ignore:
       # The platform's reusable workflows move with platform.lock: Renovate's job
       # (renovate.json5). Dependabot names each by its path, hence both patterns.
@@ -52,3 +76,5 @@ updates:
     directories: [/apps/*]
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
